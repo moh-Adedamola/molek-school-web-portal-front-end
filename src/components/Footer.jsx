@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
-import { Facebook, GraduationCap, House, Image, Mail, MapPin, Newspaper, Phone, Users } from 'lucide-react';
+import { BookOpen, Facebook, GraduationCap, House, Image, LogIn, Mail, MapPin, MessageSquare, Newspaper, Phone, Users } from 'lucide-react';
 
 const quickLinks = [
     { name: 'Home', href: '/', icon: House },
     { name: 'About Us', href: '/about', icon: GraduationCap },
     { name: 'Admissions', href: '/admissions', icon: Users },
+    { name: 'Academics', href: '/academics', icon: BookOpen },
     { name: 'News & Events', href: '/news', icon: Newspaper },
     { name: 'Gallery', href: '/gallery', icon: Image },
+    { name: 'Contact', href: '/contact', icon: MessageSquare },
+    { name: 'Student Portal', href: '/student/login', icon: LogIn },
 ];
 
 const link = 'underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white rounded';
@@ -35,10 +38,10 @@ const Footer = () => (
 
                 <nav aria-label="Quick links">
                     <h3 className="text-lg font-bold mb-4">Quick Links</h3>
-                    <ul className="space-y-3">
+                    <ul className="space-y-1.5">
                         {quickLinks.map(({ name, href, icon: Icon }) => (
                             <li key={name}>
-                                <Link to={href} className={`inline-flex items-center gap-2 text-blue-50 ${link}`}>
+                                <Link to={href} className={`inline-flex min-h-7 items-center gap-2 py-0.5 text-blue-50 ${link}`}>
                                     <Icon aria-hidden="true" className="h-4 w-4 text-[#F9D89C]" /> {name}
                                 </Link>
                             </li>
@@ -68,7 +71,8 @@ const Footer = () => (
                             <Phone aria-hidden="true" className="mt-1 h-5 w-5 flex-shrink-0 text-[#F9D89C]" />
                             <div>
                                 <p className="font-semibold text-white">Phone</p>
-                                <a href="tel:+2347066277945" className={link}>+234 706 627 7945</a>
+                                <a href="tel:+2347066277945" className={`block ${link}`}>+234 706 627 7945</a>
+                                <a href="tel:+2348033597945" className={`block mt-1 ${link}`}>+234 803 359 7945</a>
                             </div>
                         </li>
                     </ul>

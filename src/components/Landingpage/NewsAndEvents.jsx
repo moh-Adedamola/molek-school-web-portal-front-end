@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchContentPage } from '../../service/auth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, User, Newspaper, Play, ArrowRight } from 'lucide-react';
+import LoadingNotice from '../LoadingNotice';
 
 const formatDate = (isoString) => {
   try {
@@ -90,10 +91,11 @@ const NewsAndEvents = () => {
         className="min-h-screen bg-gradient-to-b from-[#FAFAFA] to-white px-4 sm:px-6 lg:px-8 py-16"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="h-12 bg-gradient-to-r from-[#3B82F6]/20 to-transparent rounded-xl mb-12 animate-pulse" />
+          <LoadingNotice what="news" />
+          <div aria-hidden="true" className="h-12 bg-gradient-to-r from-[#3B82F6]/20 to-transparent rounded-xl mb-12 motion-safe:animate-pulse" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-lg animate-pulse">
+              <div key={i} aria-hidden="true" className="bg-white rounded-2xl overflow-hidden shadow-lg motion-safe:animate-pulse">
                 <div className="h-56 bg-gradient-to-br from-gray-200 to-gray-300" />
                 <div className="p-6 space-y-3">
                   <div className="h-6 bg-gray-200 rounded-lg w-3/4" />

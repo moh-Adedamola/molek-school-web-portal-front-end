@@ -61,7 +61,7 @@ const EVENTS = { results: [{ id: 1, title: 'Inter-house sports', event_date: '20
 
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' };
 
-/** Answer every request to the fake API. `opts.feesBlocked` simulates a student marked unpaid. */
+/** Answer every request to the fake API. `opts.feesBlocked` simulates a student marked unpaid; `opts.slowNewsMs` delays news. */
 export async function mockApi(context, opts = {}) {
     await context.route('https://wa.me/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<p>WhatsApp</p>' }));
     await context.route('http://api.test/**', async (route) => {
@@ -87,7 +87,10 @@ export async function mockApi(context, opts = {}) {
         if (url.includes('/student-portal/report-card/')) return json(url.includes('term=') ? TERM_REPORT : SESSION_REPORT);
         if (url.includes('/events/upcoming/')) return json(EVENTS);
         if (url.includes('content_type=news')) return json({ results: NEWS_PAGE_1.results.slice(0, 3) });
-        if (url.includes('/api/content/public/')) return json(url.includes('page=2') ? NEWS_PAGE_2 : NEWS_PAGE_1);
+        if (url.includes('/api/content/public/')) {
+            if (opts.slowNewsMs) await new Promise((r) => setTimeout(r, opts.slowNewsMs)); // a sleeping server waking up
+            return json(url.includes('page=2') ? NEWS_PAGE_2 : NEWS_PAGE_1);
+        }
         if (url.includes('public-detail')) return json(NEWS_PAGE_1.results[4]);
         if (url.includes('/api/galleries')) return json(GALLERIES);
         return json({ results: [] });

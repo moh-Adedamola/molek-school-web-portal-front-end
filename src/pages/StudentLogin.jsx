@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -24,6 +24,10 @@ const StudentLogin = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [params] = useSearchParams();
     const signedOutForFees = params.get('reason') === 'fees';
+    // A portal page the student tried to open before signing in (set by ProtectedRoute).
+    const requested = useLocation().state?.from;
+    const afterLogin = typeof requested === 'string' && /^\/student(\/|$)/.test(requested) && !requested.startsWith('/student/login')
+        ? requested : '/student';
     const [events, setEvents] = useState([]);
     const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm({ resolver: yupResolver(schema) });
 
@@ -31,12 +35,12 @@ const StudentLogin = () => {
         getUpcomingEvents().then((d) => setEvents(d.results || [])).catch(() => setEvents([]));
     }, []);
 
-    if (isAuthenticated) return <Navigate to="/student" replace />;
+    if (isAuthenticated) return <Navigate to={afterLogin} replace />;
 
     const onSubmit = async ({ admission_number, password }) => {
         try {
             await login(admission_number.trim().toUpperCase(), password);
-            navigate('/student', { replace: true });
+            navigate(afterLogin, { replace: true });
         } catch (err) {
             setError('root', { message: friendlyLoginError(err) });
         }

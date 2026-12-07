@@ -49,7 +49,7 @@ const Excellence = () => {
                                 Apply for Admission
                             </Link>
                             <Link to="/about" className="text-center w-full sm:w-auto border-2 border-[#1F3B6B] text-[#1F3B6B] px-8 py-4 rounded-full font-semibold hover:bg-[#FAFAFA] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1F3B6B]">
-                                Learn More
+                                Learn More<span className="sr-only"> about MOLEK Schools</span>
                             </Link>
                         </div>
                     </article>

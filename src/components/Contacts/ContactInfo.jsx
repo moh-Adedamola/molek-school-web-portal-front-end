@@ -65,7 +65,7 @@ const ContactInfo = () => {
                     <div className="p-3 rounded-xl bg-[#3B82F6]/10">
                         <MapPin className="w-6 h-6 text-[#2563EB]" />
                     </div>
-                    <h3 className="font-bold text-[#1F3B6B]">Address</h3>
+                    <h2 className="font-bold text-[#1F3B6B]">Address</h2>
                 </div>
                 <p className="text-gray-700">10 Haliru Muhammed Street, Off Old Osogbo-Ede Road, Ofatedo, Osun State</p>
             </article>
@@ -75,10 +75,10 @@ const ContactInfo = () => {
                     <div className="p-3 rounded-xl bg-[#E85D5D]/10">
                         <Phone className="w-6 h-6 text-red-700" />
                     </div>
-                    <h3 className="font-bold text-[#1F3B6B]">Phone</h3>
+                    <h2 className="font-bold text-[#1F3B6B]">Phone</h2>
                 </div>
-                <p className="text-gray-700">+234 706 627 7945</p>
-                <p className="text-gray-700">+234 803 359 7945</p>
+                <p><a href="tel:+2347066277945" className="text-gray-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1F3B6B] rounded">+234 706 627 7945</a></p>
+                <p><a href="tel:+2348033597945" className="text-gray-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1F3B6B] rounded">+234 803 359 7945</a></p>
             </article>
 
             <article className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
@@ -86,9 +86,9 @@ const ContactInfo = () => {
                     <div className="p-3 rounded-xl bg-[#F9D89C]/20">
                         <Mail className="w-6 h-6 text-[#F9D89C]" />
                     </div>
-                    <h3 className="font-bold text-[#1F3B6B]">Email</h3>
+                    <h2 className="font-bold text-[#1F3B6B]">Email</h2>
                 </div>
-                <p className="text-gray-700">info@molekschools.com</p>
+                <p><a href="mailto:info@molekschools.com" className="text-gray-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1F3B6B] rounded">info@molekschools.com</a></p>
             </article>
 
             <article className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
@@ -96,7 +96,7 @@ const ContactInfo = () => {
                     <div className="p-3 rounded-xl bg-[#3B82F6]/10">
                         <Clock className="w-6 h-6 text-[#2563EB]" />
                     </div>
-                    <h3 className="font-bold text-[#1F3B6B]">Office Hours</h3>
+                    <h2 className="font-bold text-[#1F3B6B]">Office Hours</h2>
                 </div>
                 <p className="text-gray-700">Monday – Friday: 8:00 AM – 4:00 PM</p>
                 <p className="text-gray-700">Saturday: 9:00 AM – 1:00 PM</p>

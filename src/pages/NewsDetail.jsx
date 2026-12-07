@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, User, Newspaper } from "lucide-react";
 import DOMPurify from "dompurify";
 import { fetchContentById } from "../service/auth";
+import LoadingNotice from '../components/LoadingNotice';
 
 const ARTICLE_CSS = `
 .article-content { color: #1f2937; font-size: 1.05rem; line-height: 1.85; }
@@ -79,7 +80,10 @@ const NewsDetail = () => {
   if (loading) {
     return (
       <section className="min-h-screen bg-gradient-to-b from-[#FAFAFA] to-white px-4 sm:px-6 lg:px-8 py-16">
-        <div className="max-w-3xl mx-auto animate-pulse">
+        <div className="max-w-3xl mx-auto">
+          <LoadingNotice what="this article" />
+        </div>
+        <div aria-hidden="true" className="max-w-3xl mx-auto motion-safe:animate-pulse">
           <div className="h-6 w-32 bg-gray-200 rounded-full mb-8" />
           <div className="h-10 bg-gray-200 rounded-xl w-3/4 mb-6" />
           <div className="h-64 bg-gray-200 rounded-2xl mb-8" />
