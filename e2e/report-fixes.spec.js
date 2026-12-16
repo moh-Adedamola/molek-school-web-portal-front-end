@@ -64,5 +64,9 @@ test('footer credits Klassrun and links to klassrun.com in a new tab', async ({ 
     const credit = page.getByRole('contentinfo').getByRole('link', { name: /Klassrun/ });
     await expect(credit).toHaveAttribute('href', 'https://klassrun.com');
     await expect(credit).toHaveAttribute('target', '_blank');
-    await expect(page.getByRole('contentinfo')).toContainText('Powered by Klassrun');
+    await expect(page.getByRole('contentinfo')).toContainText('Powered by');
+    // The Klassrun mark loads (a missing file would show as a broken image).
+    const mark = credit.locator('img');
+    await expect(mark).toHaveAttribute('src', '/klassrun-mark-white.webp');
+    expect(await mark.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
 });
