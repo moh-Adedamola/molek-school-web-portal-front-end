@@ -57,3 +57,12 @@ test('"Learn More" says where it goes', async ({ page, context }) => {
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Learn More about MOLEK Schools' })).toHaveAttribute('href', '/about');
 });
+
+test('footer credits Klassrun and links to klassrun.com in a new tab', async ({ page, context }) => {
+    await mockApi(context);
+    await page.goto('/');
+    const credit = page.getByRole('contentinfo').getByRole('link', { name: /Klassrun/ });
+    await expect(credit).toHaveAttribute('href', 'https://klassrun.com');
+    await expect(credit).toHaveAttribute('target', '_blank');
+    await expect(page.getByRole('contentinfo')).toContainText('Powered by Klassrun');
+});

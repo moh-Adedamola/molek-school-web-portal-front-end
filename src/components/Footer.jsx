@@ -80,7 +80,15 @@ const Footer = () => (
             </div>
 
             <div className="border-t border-white/25 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-blue-50">
-                <p className="text-center md:text-left">© {new Date().getFullYear()} MOLEK Schools. All rights reserved. | Founded 2007</p>
+                <div className="text-center md:text-left">
+                    <p>© {new Date().getFullYear()} MOLEK Schools. All rights reserved. | Founded 2007</p>
+                    <p className="mt-1 text-blue-100">
+                        Powered by{' '}
+                        <a href="https://klassrun.com" target="_blank" rel="noopener" className={`font-semibold text-white ${link}`}>
+                            Klassrun<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </p>
+                </div>
                 <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                     <Link to="/privacy" className={link}>Privacy Policy</Link>
                     <span aria-hidden="true" className="text-blue-200">•</span>
